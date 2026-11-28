@@ -7,5 +7,11 @@ if (!outDir) {
   process.exit(1);
 }
 
+const word = "Broke";
+if (!word || /\s/.test(word)) {
+  console.error("Invalid word: must be exactly one non-empty word");
+  process.exit(1);
+}
+
 mkdirSync(outDir, { recursive: true });
-writeFileSync(join(outDir, "entry.txt"), "Broke", "utf8");
+writeFileSync(join(outDir, "entry.txt"), word, "utf8");
